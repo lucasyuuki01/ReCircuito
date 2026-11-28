@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReCircuito · Guia do descarte de lixo eletrônico em Indaiatuba</title>
+  <meta name="description" content="Guia da ReCircuito sobre lixo eletrônico: o que é, o que tem dentro de um celular, dados oficiais em gráficos, como apagar seus dados e mapa dos Ecopontos de Indaiatuba.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Familjen+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <!-- Leaflet: biblioteca gratuita de mapas, com o mapa-base do OpenStreetMap -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <div class="progresso-leitura" aria-hidden="true"><div id="barra-leitura"></div></div>
+
+  <!-- ========== CABEÇALHO E NAVEGAÇÃO ========== -->
+  <header class="topo" id="topo">
+    <div class="topo__barra">
+      <a class="marca" href="#inicio" aria-label="ReCircuito, voltar ao início">
+        <img src="img/favicon.svg" alt="" width="32" height="32">
+        <span>ReCircuito</span>
+      </a>
+
+      <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="menu" id="menu" aria-label="Seções do guia">
+        <ul>
+          <li><a href="#o-que-e">O que é</a></li>
+          <li><a href="#por-dentro">Por dentro</a></li>
+          <li><a href="#por-que">Impactos</a></li>
+          <li><a href="#numeros">Dados</a></li>
+          <li><a href="#como">Como descartar</a></li>
+          <li><a href="#mapa">Mapa</a></li>
+          <li><a href="#dicas">Dicas</a></li>
+          <li><a href="#quiz">Quiz</a></li>
+          <li><a href="#duvidas">Dúvidas</a></li>
+          <li><a href="#fontes">Fontes</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- ========== INÍCIO ========== -->
+    <section class="hero" id="inicio">
+      <div class="hero__texto">
+        <h1>Seu celular velho não vai para o lixo comum.</h1>
+        <p class="hero__sub">Em 2022, o mundo jogou fora 62 bilhões de quilos de eletrônicos, e o Brasil coletou formalmente só 3% do que gerou. Este guia mostra o que fazer com o seu e onde entregar em Indaiatuba.</p>
+        <div class="hero__acoes">
+          <a class="botao" href="#mapa">Ver Ecopontos no mapa</a>
+          <a class="link-forte" href="#como">Como apagar meus dados</a>
+        </div>
+      </div>
+
+      <!-- Classificador interativo -->
+      <div class="etiqueta" aria-labelledby="etiqueta-titulo">
+        <div class="etiqueta__furo" aria-hidden="true"></div>
+        <h2 id="etiqueta-titulo" class="etiqueta__titulo">Isto é lixo eletrônico?</h2>
+        <p class="etiqueta__instrucao">Toque em um objeto para descobrir.</p>
+        <div class="objetos" role="group" aria-label="Objetos para classificar">
+          <button type="button" class="objeto" data-item="celular">Celular</button>
+          <button type="button" class="objeto" data-item="carregador">Carregador</button>
+          <button type="button" class="objeto" data-item="pilha">Pilha</button>
+          <button type="button" class="objeto" data-item="lampada">Lâmpada fluorescente</button>
+          <button type="button" class="objeto" data-item="fone">Fone de ouvido</button>
+          <button type="button" class="objeto" data-item="secador">Secador de cabelo</button>
+          <button type="button" class="objeto" data-item="caixa">Caixa do celular</button>
+          <button type="button" class="objeto" data-item="vape">Cigarro eletrônico</button>
+        </div>
+        <div class="resposta" id="resposta" aria-live="polite">
+          <p class="resposta__vazia">A resposta aparece aqui.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== O QUE É ========== -->
+    <section class="secao" id="o-que-e">
+      <div class="secao__cabeca">
+        <h2>O que é lixo eletrônico</h2>
+        <p>É todo equipamento que funciona com tomada, bateria ou pilha e que foi descartado, inteiro ou em partes. O nome técnico é resíduo de equipamento eletroeletrônico (REEE).</p>
+      </div>
+
+      <p class="nota-fonte">O Global E-waste Monitor 2024, relatório da União Internacional de Telecomunicações (UIT) e do Instituto das Nações Unidas para Treinamento e Pesquisa (UNITAR), divide esse lixo nas categorias abaixo.</p>
+
+      <ul class="categorias">
+        <li>
+          <svg class="icone" viewBox="0 0 48 48" aria-hidden="true"><rect x="15" y="5" width="18" height="38" rx="4"/><path d="M21 37h6"/><rect x="5" y="20" width="10" height="16" rx="2"/></svg>
+          <h3>Pequenos de TI e telecomunicações</h3>
+          <p>Celulares, notebooks, roteadores, teclados, mouses, GPS.</p>
+        </li>
+        <li>
+          <svg class="icone" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 18a10 10 0 0 1 20 0v4H8z"/><path d="M28 18h10l3 4H28"/><path d="M14 22v16h6V22"/></svg>
+          <h3>Pequenos equipamentos</h3>
+          <p>Secador, liquidificador, micro-ondas, aspirador, brinquedos eletrônicos, cigarro eletrônico.</p>
+        </li>
+        <li>
+          <svg class="icone" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="8" width="38" height="25" rx="2"/><path d="M18 40h12M24 33v7"/></svg>
+          <h3>Telas e monitores</h3>
+          <p>Televisores, monitores, tablets.</p>
+        </li>
+        <li>
+          <svg class="icone" viewBox="0 0 48 48" aria-hidden="true"><rect x="11" y="4" width="26" height="40" rx="3"/><path d="M11 18h26M16 10v4M16 24v8"/></svg>
+          <h3>Equipamentos de troca de calor</h3>
+          <p>Geladeira, freezer, ar-condicionado.</p>
+        </li>
+        <li>
+          <svg class="icone" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="5" width="34" height="38" rx="3"/><circle cx="24" cy="27" r="10"/><path d="M12 11h8"/></svg>
+          <h3>Grandes equipamentos</h3>
+          <p>Máquina de lavar, lava-louças, fogão elétrico, painéis solares.</p>
+        </li>
+        <li>
+          <svg class="icone" viewBox="0 0 48 48" aria-hidden="true"><path d="M17 30c-4-3-6-7-6-11a13 13 0 0 1 26 0c0 4-2 8-6 11v5H17z"/><path d="M19 40h10M20 44h8"/></svg>
+          <h3>Lâmpadas</h3>
+          <p>Fluorescentes e de LED.</p>
+        </li>
+      </ul>
+
+      <p class="aviso">Pilhas e baterias que podem ser retiradas do aparelho têm um sistema de coleta próprio no Brasil. Separe-as antes e leve a um coletor de pilhas ou a um Ecoponto.</p>
+    </section>
+
+    <!-- ========== POR DENTRO DO CELULAR ========== -->
+    <section class="secao secao--clara" id="por-dentro">
+      <div class="secao__cabeca">
+        <h2>O que tem dentro de um celular</h2>
+        <p>Clique em cada parte do aparelho desmontado para ver do que ela é feita e por que precisa de reciclagem especializada.</p>
+      </div>
+
+      <div class="desmonte">
+        <!-- Ilustração original em SVG: cada camada é um botão -->
+        <svg class="desmonte__svg" viewBox="0 0 520 470" role="group" aria-label="Celular desmontado em cinco camadas">
+          <g class="camada" data-parte="tela" tabindex="0" role="button" aria-label="Tela">
+            <path class="camada__forma" d="M120 40 L300 10 L420 60 L240 92 Z"/>
+            <path class="camada__brilho" d="M170 48 L250 34 M190 60 L290 42" />
+            <text x="430" y="52">Tela</text>
+          </g>
+          <g class="camada" data-parte="placa" tabindex="0" role="button" aria-label="Placa de circuito">
+            <path class="camada__forma" d="M120 140 L300 110 L420 160 L240 192 Z"/>
+            <path class="camada__trilha" d="M180 150 L230 142 L250 152 L300 144 M200 165 L260 156 L280 166 M300 132 L340 150"/>
+            <rect class="camada__chip" x="245" y="140" width="26" height="14" transform="skewX(-20) rotate(-8 258 147)"/>
+            <text x="430" y="152">Placa</text>
+          </g>
+          <g class="camada" data-parte="bateria" tabindex="0" role="button" aria-label="Bateria">
+            <path class="camada__forma" d="M140 238 L300 212 L400 254 L240 282 Z"/>
+            <path class="camada__raio" d="M268 230 L252 248 L270 248 L256 266"/>
+            <text x="430" y="252">Bateria</text>
+          </g>
+          <g class="camada" data-parte="modulos" tabindex="0" role="button" aria-label="Câmera, alto-falante e motor de vibração">
+            <ellipse class="camada__forma" cx="180" cy="326" rx="28" ry="14"/>
+            <ellipse class="camada__forma" cx="280" cy="318" rx="20" ry="10"/>
+            <rect class="camada__forma" x="330" y="322" width="44" height="16" rx="6"/>
+            <text x="430" y="332">Módulos</text>
+          </g>
+          <g class="camada" data-parte="carcaca" tabindex="0" role="button" aria-label="Carcaça">
+            <path class="camada__forma" d="M120 390 L300 360 L420 410 L240 442 Z"/>
+            <path class="camada__lado" d="M120 390 L120 400 L240 452 L420 420 L420 410"/>
+            <text x="430" y="420">Carcaça</text>
+          </g>
+          <path class="desmonte__guia" d="M240 92 V140 M240 192 V238 M240 282 V312 M240 340 V390" />
+        </svg>
+
+        <div class="desmonte__painel" id="painel-parte" aria-live="polite">
+          <p class="desmonte__vazio">Escolha uma parte do celular.</p>
+        </div>
+      </div>
+      <p class="nota-fonte">Ilustração da ReCircuito. A composição muda entre modelos e fabricantes. O texto descreve os materiais mais comuns em celulares.</p>
+    </section>
+
+    <!-- ========== POR QUE IMPORTA ========== -->
+    <section class="secao secao--escura" id="por-que">
+      <div class="secao__cabeca">
+        <h2>Por que não vai no lixo comum</h2>
+        <p>No aterro, um eletrônico não some. Ele se quebra, solta substâncias tóxicas e leva junto materiais que poderiam virar produto novo.</p>
+      </div>
+
+      <div class="motivos">
+        <article class="motivo">
+          <h3>Contamina o solo e a água</h3>
+          <p>Eletrônicos podem ter metais pesados como mercúrio, chumbo e cádmio. Pelo Global E-waste Monitor 2024, o manejo inadequado do lixo eletrônico libera <strong>58 mil kg de mercúrio</strong> e <strong>45 milhões de kg de plásticos com retardantes de chama bromados</strong> por ano.</p>
+        </article>
+        <article class="motivo">
+          <h3>Desperdiça materiais valiosos</h3>
+          <p>O lixo eletrônico gerado no mundo em 2022 tinha <strong>US$ 91 bilhões</strong> em metais. Reciclados, eles voltam para a indústria e reduzem a mineração. Veja a conta no gráfico da mina urbana.</p>
+        </article>
+        <article class="motivo">
+          <h3>Pode causar incêndio</h3>
+          <p>Baterias de lítio amassadas ou furadas no caminhão de lixo podem esquentar e pegar fogo. Por isso pilhas e baterias nunca vão no saco de lixo.</p>
+        </article>
+        <article class="motivo">
+          <h3>A lei prevê a devolução</h3>
+          <p>A Política Nacional de Resíduos Sólidos (Lei nº 12.305/2010) obriga fabricantes, importadores, distribuidores e comerciantes de eletroeletrônicos a organizar a <strong>logística reversa</strong>, o caminho de volta do produto depois do uso. A parte do consumidor é devolver o aparelho.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========== DADOS ========== -->
+    <section class="secao" id="numeros">
+      <div class="secao__cabeca">
+        <h2>O que os dados mostram</h2>
+        <p>Todos os números foram conferidos na publicação original. Passe o mouse ou toque nos gráficos para ver os valores. Cada gráfico tem uma tabela com os mesmos dados.</p>
+      </div>
+
+      <div class="indicadores">
+        <article class="indicador">
+          <p class="indicador__valor"><span class="numero"><span class="contador" data-alvo="62" data-casas="0">62</span></span>bilhões de kg</p>
+          <h3>Lixo eletrônico gerado no mundo</h3>
+          <dl>
+            <dt>O que mede</dt><dd>Peso total de eletroeletrônicos descartados no planeta em um ano, cerca de 7,8 kg por pessoa.</dd>
+            <dt>Período</dt><dd>2022</dd>
+            <dt>Fonte</dt><dd><a href="https://www.itu.int/en/ITU-D/Environment/Pages/Publications/The-Global-E-waste-Monitor-2024.aspx" target="_blank" rel="noopener">Global E-waste Monitor 2024 (UIT e UNITAR)</a></dd>
+          </dl>
+        </article>
+        <article class="indicador">
+          <p class="indicador__valor"><span class="numero"><span class="contador" data-alvo="22.3" data-casas="1">22,3</span>%</span>dos 62 bilhões de kg</p>
+          <h3>Coletado e reciclado formalmente no mundo</h3>
+          <dl>
+            <dt>O que mede</dt><dd>Parte do lixo eletrônico com coleta e reciclagem adequadas documentadas (13,8 bilhões de kg).</dd>
+            <dt>Período</dt><dd>2022</dd>
+            <dt>Fonte</dt><dd><a href="https://www.itu.int/en/ITU-D/Environment/Pages/Publications/The-Global-E-waste-Monitor-2024.aspx" target="_blank" rel="noopener">Global E-waste Monitor 2024 (UIT e UNITAR)</a></dd>
+          </dl>
+        </article>
+        <article class="indicador indicador--brasil">
+          <p class="indicador__valor"><span class="numero"><span class="contador" data-alvo="2443" data-casas="0">2.443</span></span>mil toneladas</p>
+          <h3>Lixo eletrônico gerado no Brasil</h3>
+          <dl>
+            <dt>O que mede</dt><dd>Peso de eletroeletrônicos descartados no país em um ano, 11,4 kg por habitante. Em 2019 eram 2.235 mil toneladas.</dd>
+            <dt>Período</dt><dd>2022</dd>
+            <dt>Fonte</dt><dd><a href="https://globalewaste.org/statistics/country/brazil/2022/" target="_blank" rel="noopener">Global E-waste Statistics, dados do Global E-waste Monitor 2024</a></dd>
+          </dl>
+        </article>
+        <article class="indicador indicador--brasil">
+          <p class="indicador__valor"><span class="numero"><span class="contador" data-alvo="3" data-casas="0">3</span>%</span>das 2.443 mil toneladas</p>
+          <h3>Coletado formalmente no Brasil</h3>
+          <dl>
+            <dt>O que mede</dt><dd>Taxa de coleta formal: 79 mil toneladas coletadas por sistemas registrados.</dd>
+            <dt>Período</dt><dd>2022</dd>
+            <dt>Fonte</dt><dd><a href="https://globalewaste.org/statistics/country/brazil/2022/" target="_blank" rel="noopener">Global E-waste Statistics, dados do Global E-waste Monitor 2024</a></dd>
+          </dl>
+        </article>
+      </div>
+
+      <!-- Gráfico 1: evolução -->
+      <figure class="grafico" id="g-evolucao">
+        <figcaption>
+          <h3>O lixo cresce mais rápido que a reciclagem</h3>
+          <p>Lixo eletrônico gerado e reciclado formalmente no mundo, em bilhões de kg. 2010 e 2022 são dados medidos; 2030 é a projeção do relatório se nada mudar.</p>
+        </figcaption>
+        <div class="legenda">
+          <span><i style="background:#1f4fd1"></i>Gerado</span>
+          <span><i style="background:#1e8f6a"></i>Reciclado formalmente</span>
+          <span><i class="tracejado"></i>Projeção</span>
+        </div>
+        <div class="grafico__area" data-grafico="evolucao"></div>
+        <details class="tabela">
+          <summary>Ver os dados em tabela</summary>
+          <table>
+            <thead><tr><th>Ano</th><th>Gerado (bilhões de kg)</th><th>Reciclado formalmente (bilhões de kg)</th></tr></thead>
+            <tbody>
+              <tr><td>2010</td><td>34</td><td>8</td></tr>
+              <tr><td>2022</td><td>62</td><td>13,8 (22,3%)</td></tr>
+              <tr><td>2030 (projeção)</td><td>82</td><td>16,4 (20%)</td></tr>
+            </tbody>
+          </table>
+          <p class="pequeno">O valor de 16,4 bilhões de kg em 2030 é um cálculo da ReCircuito: 20% de 82 bilhões, taxa e total projetados no relatório.</p>
+        </details>
+        <p class="grafico__fonte">Fonte: <a href="https://www.itu.int/en/ITU-D/Environment/Pages/Publications/The-Global-E-waste-Monitor-2024.aspx" target="_blank" rel="noopener">Global E-waste Monitor 2024</a> e <a href="https://www.itu.int/en/ITU-D/Environment/Documents/Publications/2024/GEM2024%20Highlights.pdf" target="_blank" rel="noopener">GEM 2024 Highlights</a>.</p>
+      </figure>
+
+      <!-- Gráfico 2: categorias -->
+      <figure class="grafico" id="g-categorias">
+        <figcaption>
+          <h3>Lâmpadas e pequenos aparelhos são os menos reciclados</h3>
+          <p>Lixo eletrônico gerado no mundo por categoria em 2022, em bilhões de kg. A parte verde foi coletada e reciclada formalmente.</p>
+        </figcaption>
+        <div class="filtros" role="group" aria-label="Ordenar categorias">
+          <span>Ordenar por</span>
+          <button type="button" class="filtro" aria-pressed="true" data-ordem="gerado">Quantidade gerada</button>
+          <button type="button" class="filtro" aria-pressed="false" data-ordem="taxa">Taxa de reciclagem</button>
+        </div>
+        <div class="legenda">
+          <span><i style="background:#1e8f6a"></i>Reciclado formalmente</span>
+          <span><i style="background:#c9d3cc"></i>Sem registro de reciclagem</span>
+        </div>
+        <div class="grafico__area" data-grafico="categorias"></div>
+        <details class="tabela">
+          <summary>Ver os dados em tabela</summary>
+          <table>
+            <thead><tr><th>Categoria</th><th>Gerado (bilhões de kg)</th><th>Reciclado (bilhões de kg)</th><th>Taxa</th></tr></thead>
+            <tbody>
+              <tr><td>Pequenos equipamentos</td><td>20,4</td><td>2,4</td><td>12%</td></tr>
+              <tr><td>Grandes equipamentos (sem painéis solares)</td><td>15,1</td><td>5,1</td><td>34%</td></tr>
+              <tr><td>Equipamentos de troca de calor</td><td>13,3</td><td>3,6</td><td>27%</td></tr>
+              <tr><td>Telas e monitores</td><td>5,9</td><td>1,5</td><td>25%</td></tr>
+              <tr><td>Pequenos de TI e telecomunicações</td><td>4,6</td><td>1,0</td><td>22%</td></tr>
+              <tr><td>Lâmpadas</td><td>1,9</td><td>0,1</td><td>5%</td></tr>
+              <tr><td>Painéis fotovoltaicos</td><td>0,6</td><td>0,1</td><td>17%</td></tr>
+            </tbody>
+          </table>
+        </details>
+        <p class="grafico__fonte">Fonte: <a href="https://ewastemonitor.info/wp-content/uploads/2024/03/GEM_2024_18-03_web_page_per_page_web.pdf" target="_blank" rel="noopener">Global E-waste Monitor 2024, capítulo 3</a>.</p>
+      </figure>
+
+      <!-- Gráfico 3: regiões -->
+      <figure class="grafico" id="g-regioes">
+        <figcaption>
+          <h3>O Brasil recicla bem menos que a média mundial</h3>
+          <p>Taxa de coleta e reciclagem formal documentada em 2022, por região do mundo, com o Brasil em destaque.</p>
+        </figcaption>
+        <div class="grafico__area" data-grafico="regioes"></div>
+        <details class="tabela">
+          <summary>Ver os dados em tabela</summary>
+          <table>
+            <thead><tr><th>Região</th><th>Taxa de coleta e reciclagem formal</th></tr></thead>
+            <tbody>
+              <tr><td>Europa</td><td>42,8%</td></tr>
+              <tr><td>Oceania</td><td>41,4%</td></tr>
+              <tr><td>Américas</td><td>30%</td></tr>
+              <tr><td>Mundo</td><td>22,3%</td></tr>
+              <tr><td>Ásia</td><td>11,8%</td></tr>
+              <tr><td>Brasil</td><td>3%</td></tr>
+              <tr><td>África</td><td>0,7%</td></tr>
+            </tbody>
+          </table>
+        </details>
+        <p class="grafico__fonte">Fontes: <a href="https://www.itu.int/en/ITU-D/Environment/Documents/Publications/2024/GEM2024%20Highlights.pdf" target="_blank" rel="noopener">GEM 2024 Highlights</a> (regiões) e <a href="https://globalewaste.org/statistics/country/brazil/2022/" target="_blank" rel="noopener">Global E-waste Statistics</a> (Brasil).</p>
+      </figure>
+
+      <!-- Gráfico 4: mina urbana -->
+      <figure class="grafico" id="g-mina">
+        <figcaption>
+          <h3>A mina urbana: do que são feitos os 62 bilhões de kg</h3>
+          <p>Cada quadrado é 1 bilhão de kg do lixo eletrônico gerado no mundo em 2022. Clique na legenda para destacar um material.</p>
+        </figcaption>
+        <div class="filtros" role="group" aria-label="Destacar material">
+          <button type="button" class="filtro filtro--cor" aria-pressed="false" data-material="metais"><i style="background:#1f4fd1"></i>Metais: 31</button>
+          <button type="button" class="filtro filtro--cor" aria-pressed="false" data-material="plasticos"><i style="background:#b97c00"></i>Plásticos: 17</button>
+          <button type="button" class="filtro filtro--cor" aria-pressed="false" data-material="outros"><i style="background:#1e8f6a"></i>Vidro, minerais e outros: 14</button>
+        </div>
+        <div class="mina">
+          <div class="waffle" id="waffle" role="img" aria-label="62 quadrados: 31 de metais, 17 de plásticos e 14 de outros materiais."></div>
+          <div class="metais">
+            <p class="metais__total"><span>US$ 91 bilhões</span>em metais no lixo eletrônico de 2022</p>
+            <ul>
+              <li><span class="metais__barra" style="--v:19"></span><b>US$ 19 bi</b> em cobre</li>
+              <li><span class="metais__barra" style="--v:16"></span><b>US$ 16 bi</b> em ferro</li>
+              <li><span class="metais__barra" style="--v:15"></span><b>US$ 15 bi</b> em ouro</li>
+            </ul>
+            <p class="pequeno">Só US$ 28 bilhões foram recuperados pela reciclagem documentada em 2022.</p>
+          </div>
+        </div>
+        <p class="grafico__fonte">Fonte: <a href="https://www.itu.int/en/mediacentre/backgrounders/Pages/e-waste.aspx" target="_blank" rel="noopener">UIT, com dados do Global E-waste Monitor 2024</a>.</p>
+      </figure>
+    </section>
+
+    <!-- ========== COMO DESCARTAR ========== -->
+    <section class="secao secao--clara" id="como">
+      <div class="secao__cabeca">
+        <h2>Como descartar, passo a passo</h2>
+        <p>Antes de entregar o aparelho, proteja seus dados. Um celular entregue sem restauração ainda pode ter fotos, conversas e senhas.</p>
+      </div>
+
+      <ol class="passos">
+        <li>
+          <h3>Veja se ele ainda tem uso</h3>
+          <p>Se funciona, doe ou venda. Se o defeito é simples, como bateria fraca ou tela trincada, o conserto pode sair mais barato que um novo.</p>
+        </li>
+        <li>
+          <h3>Apague seus dados pessoais</h3>
+          <p>Marque cada item quando concluir:</p>
+          <div class="checklist" id="checklist">
+            <label><input type="checkbox"> Fiz backup das fotos, contatos e arquivos</label>
+            <label><input type="checkbox"> Saí da conta Google ou do ID Apple e desativei o "Encontrar meu dispositivo" ou o "Buscar"</label>
+            <label><input type="checkbox"> Saí do WhatsApp, do banco e das redes sociais</label>
+            <label><input type="checkbox"> Restaurei as configurações de fábrica</label>
+            <label><input type="checkbox"> Tirei o chip e o cartão de memória</label>
+            <div class="checklist__progresso" aria-live="polite">
+              <div class="checklist__trilho"><div class="checklist__preenchido" id="progresso-barra"></div></div>
+              <p id="progresso-texto">0 de 5 itens concluídos</p>
+            </div>
+          </div>
+          <p class="pequeno">Instruções oficiais: <a href="https://www.android.com/intl/pt_br/articles/como-resetar-android/" target="_blank" rel="noopener">Android (Google)</a> e <a href="https://support.apple.com/pt-br/HT201351" target="_blank" rel="noopener">iPhone (Apple)</a>. Em computadores, apague o disco ou retire-o antes da entrega.</p>
+        </li>
+        <li>
+          <h3>Separe pilhas e baterias</h3>
+          <p>Retire as que saem do aparelho, como as de controles e brinquedos. Baterias estufadas devem ser guardadas sozinhas, longe do calor.</p>
+        </li>
+        <li>
+          <h3>Leve a um Ecoponto ou ponto de entrega</h3>
+          <p>Em Indaiatuba, os quatro Ecopontos da Prefeitura recebem eletroeletrônicos, lâmpadas, pilhas e baterias. Encontre o mais perto de você no mapa abaixo.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ========== MAPA ========== -->
+    <section class="secao" id="mapa">
+      <div class="secao__cabeca">
+        <h2>Onde descartar em Indaiatuba</h2>
+        <p>A Prefeitura mantém quatro Ecopontos que recebem lixo eletrônico. Use sua localização para achar o mais perto e abrir a rota no celular.</p>
+      </div>
+
+      <div class="mapa-bloco">
+        <div class="mapa-lateral">
+          <button type="button" class="botao botao--largo" id="perto-de-mim">Encontrar o Ecoponto mais perto de mim</button>
+          <p class="mapa-status" id="mapa-status" aria-live="polite">Sua localização só é usada no seu aparelho, para calcular a distância.</p>
+          <ul class="ecopontos" id="lista-ecopontos"></ul>
+        </div>
+        <div class="mapa-area">
+          <div id="mapa-leaflet" role="region" aria-label="Mapa dos Ecopontos de Indaiatuba"></div>
+          <p class="mapa-erro" id="mapa-erro" hidden>O mapa não carregou. Verifique sua internet. A lista ao lado continua com endereços e rotas.</p>
+        </div>
+      </div>
+
+      <div class="info-ecoponto">
+        <article>
+          <h3>Horário</h3>
+          <p>Todos os dias, das 7h às 19h, inclusive sábados, domingos e feriados.</p>
+        </article>
+        <article>
+          <h3>O que os Ecopontos recebem</h3>
+          <p>Eletroeletrônicos, lâmpadas, pilhas, baterias, óleo de cozinha usado, pneus, podas, móveis velhos e entulho de pequenas reformas de até 1 m³.</p>
+        </article>
+        <article>
+          <h3>Ilha Ecológica é outra coisa</h3>
+          <p>As Ilhas Ecológicas, contêineres subterrâneos espalhados pela cidade, recebem só plástico, papelão, vidro e metal. Eletrônico não vai nelas.</p>
+        </article>
+        <article class="info-ecoponto__duvidas">
+          <h3>Tire suas dúvidas</h3>
+          <p>Secretaria Municipal de Serviços Urbanos e Meio Ambiente<br>
+          Telefone: <a href="tel:+551938255410">(19) 3825-5410</a><br>
+          Rua Afonso Bonito, 215, Vila Brizzola<br>
+          Segunda a sexta, das 7h às 17h</p>
+        </article>
+      </div>
+
+      <p class="nota-fonte">Endereços, horário e materiais: <a href="https://www.indaiatuba.sp.gov.br/comunicacao/imprensa/noticias/33318/prefeitura-e-corpus-iniciam-campanha-para-ensinar-diferenca-de-ilha-ecologica-e-ecoponto" target="_blank" rel="noopener">Prefeitura de Indaiatuba, notícia de 14/05/2024</a>. Contato da Secretaria: <a href="https://www.indaiatuba.sp.gov.br/urbanismo/coleta-seletiva/" target="_blank" rel="noopener">página de Coleta Seletiva da Prefeitura</a>. Os pontos no mapa ficam no cruzamento das ruas informadas, com base no OpenStreetMap. Confira por telefone antes de levar grandes volumes.</p>
+
+      <div class="outras-cidades">
+        <h3>Fora de Indaiatuba</h3>
+        <p>A Green Eletron e a Associação Brasileira de Reciclagem de Eletroeletrônicos e Eletrodomésticos (ABREE) são gestoras de logística reversa e têm localizadores de pontos de entrega por CEP. Pela lei, a loja que vende eletroeletrônicos também participa da logística reversa: pergunte se ela tem coletor.</p>
+        <div class="local__links">
+          <a class="botao botao--contorno" href="https://www.greeneletron.org.br/localizador" target="_blank" rel="noopener">Localizador Green Eletron</a>
+          <a class="botao botao--contorno" href="https://abree.org.br/pontos-de-recebimento" target="_blank" rel="noopener">Pontos ABREE</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== DICAS ========== -->
+    <section class="secao secao--clara" id="dicas">
+      <div class="secao__cabeca">
+        <h2>Dicas para o dia a dia</h2>
+      </div>
+      <ul class="dicas">
+        <li><strong>Use por mais tempo.</strong> Capinha, película e carregador original aumentam a vida útil do aparelho. O lixo que menos polui é o que não foi gerado.</li>
+        <li><strong>Junte antes de levar.</strong> Guarde cabos, fones e carregadores sem uso em uma caixa e leve tudo de uma vez ao Ecoponto.</li>
+        <li><strong>Não desmonte nem quebre.</strong> Abrir baterias, telas e lâmpadas em casa expõe você às substâncias que ficam dentro delas.</li>
+        <li><strong>Pilhas sempre à parte.</strong> Coloque fita adesiva nos polos de baterias de lítio antes de guardar, para evitar curto-circuito.</li>
+        <li><strong>Desconfie de "compro sucata".</strong> Prefira os Ecopontos e as gestoras de logística reversa, que dão destino ambientalmente adequado.</li>
+        <li><strong>Lâmpada quebrada?</strong> Areje o cômodo, recolha os cacos com luvas e papel firme, embale bem e leve ao Ecoponto. Não use aspirador.</li>
+      </ul>
+    </section>
+
+    <!-- ========== QUIZ ========== -->
+    <section class="secao" id="quiz">
+      <div class="secao__cabeca">
+        <h2>Teste o que você aprendeu</h2>
+        <p>Seis perguntas com base nos dados e nas orientações deste guia.</p>
+      </div>
+      <div class="quiz" id="quiz-caixa">
+        <div class="quiz__topo">
+          <span id="quiz-contagem">Pergunta 1 de 6</span>
+          <div class="quiz__trilho"><div id="quiz-barra"></div></div>
+        </div>
+        <div id="quiz-corpo"></div>
+      </div>
+    </section>
+
+    <!-- ========== DÚVIDAS ========== -->
+    <section class="secao secao--clara" id="duvidas">
+      <div class="secao__cabeca">
+        <h2>Perguntas frequentes</h2>
+      </div>
+      <div class="acordeao">
+        <div class="pergunta">
+          <h3><button type="button" aria-expanded="false" aria-controls="r1" id="p1">Posso colocar eletrônico na coleta seletiva ou na Ilha Ecológica?</button></h3>
+          <div class="pergunta__resposta" id="r1" role="region" aria-labelledby="p1" hidden>
+            <p>Não. A coleta seletiva e as Ilhas Ecológicas de Indaiatuba são para plástico, papelão, vidro e metal. Eletrônicos precisam de triagem própria por causa das baterias e das substâncias tóxicas. Leve a um Ecoponto.</p>
+          </div>
+        </div>
+        <div class="pergunta">
+          <h3><button type="button" aria-expanded="false" aria-controls="r2" id="p2">Restaurar o celular de fábrica apaga tudo?</button></h3>
+          <div class="pergunta__resposta" id="r2" role="region" aria-labelledby="p2" hidden>
+            <p>Segundo o Google, a redefinição remove contas, apps e dados do aparelho. Antes dela, faça backup e saia das suas contas, para não perder nada e para que o aparelho não fique bloqueado. O chip e o cartão de memória não são apagados: retire os dois.</p>
+          </div>
+        </div>
+        <div class="pergunta">
+          <h3><button type="button" aria-expanded="false" aria-controls="r3" id="p3">Tenho que pagar para descartar?</button></h3>
+          <div class="pergunta__resposta" id="r3" role="region" aria-labelledby="p3" hidden>
+            <p>Não. Os Ecopontos de Indaiatuba recebem os materiais de graça. Os pontos das gestoras de logística reversa também são gratuitos para uso doméstico.</p>
+          </div>
+        </div>
+        <div class="pergunta">
+          <h3><button type="button" aria-expanded="false" aria-controls="r4" id="p4">E se minha empresa tiver muitos equipamentos?</button></h3>
+          <div class="pergunta__resposta" id="r4" role="region" aria-labelledby="p4" hidden>
+            <p>Os Ecopontos e os pontos de entrega voluntária são pensados para uso doméstico. Empresas precisam contratar uma empresa licenciada para dar destino aos seus resíduos e guardar o comprovante.</p>
+          </div>
+        </div>
+        <div class="pergunta">
+          <h3><button type="button" aria-expanded="false" aria-controls="r5" id="p5">O que acontece com o aparelho depois que eu entrego?</button></h3>
+          <div class="pergunta__resposta" id="r5" role="region" aria-labelledby="p5" hidden>
+            <p>Ele segue para triagem, onde é desmontado. Metais, plásticos e vidros são separados e enviados para reciclagem. Baterias e lâmpadas recebem tratamento específico.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== FONTES ========== -->
+    <section class="secao" id="fontes">
+      <div class="secao__cabeca">
+        <h2>Fontes</h2>
+        <p>Links conferidos em 27 de novembro de 2026.</p>
+      </div>
+      <ul class="fontes">
+        <li>BALDÉ, C. P. et al. <a href="https://www.itu.int/en/ITU-D/Environment/Pages/Publications/The-Global-E-waste-Monitor-2024.aspx" target="_blank" rel="noopener"><cite>The Global E-waste Monitor 2024</cite></a>. Genebra/Bonn: UIT e UNITAR, 2024. <a href="https://ewastemonitor.info/wp-content/uploads/2024/03/GEM_2024_18-03_web_page_per_page_web.pdf" target="_blank" rel="noopener">Relatório completo em PDF</a>. Dados de 2022.</li>
+        <li>UIT. <a href="https://www.itu.int/en/ITU-D/Environment/Documents/Publications/2024/GEM2024%20Highlights.pdf" target="_blank" rel="noopener">Global E-waste Monitor 2024: Highlights</a>. Dados de 2022 e projeção para 2030.</li>
+        <li>UIT. <a href="https://www.itu.int/en/mediacentre/backgrounders/Pages/e-waste.aspx" target="_blank" rel="noopener">E-waste (backgrounder)</a>. Materiais e valor dos metais em 2022.</li>
+        <li>Global E-waste Statistics Partnership. <a href="https://globalewaste.org/statistics/country/brazil/2022/" target="_blank" rel="noopener">Brazil, 2022</a> e <a href="https://globalewaste.org/statistics/country/brazil/2019/" target="_blank" rel="noopener">Brazil, 2019</a>.</li>
+        <li>BRASIL. <a href="https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2010/lei/l12305.htm" target="_blank" rel="noopener">Lei nº 12.305, de 2 de agosto de 2010</a>. Política Nacional de Resíduos Sólidos (art. 33, logística reversa).</li>
+        <li>BRASIL. <a href="https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2020/decreto/d10240.htm" target="_blank" rel="noopener">Decreto nº 10.240, de 12 de fevereiro de 2020</a>. Logística reversa de eletroeletrônicos de uso doméstico.</li>
+        <li>Prefeitura de Indaiatuba. <a href="https://www.indaiatuba.sp.gov.br/comunicacao/imprensa/noticias/33318/prefeitura-e-corpus-iniciam-campanha-para-ensinar-diferenca-de-ilha-ecologica-e-ecoponto" target="_blank" rel="noopener">Prefeitura e Corpus iniciam campanha para ensinar diferença de Ilha Ecológica e Ecoponto</a>. 14 maio 2024.</li>
+        <li>Prefeitura de Indaiatuba. <a href="https://www.indaiatuba.sp.gov.br/relacoes-institucionais/imprensa/noticias/32213/prefeitura-inicia-campanha-para-incentivar-populacao-a-fazer-descarte-correto-do-lixo-" target="_blank" rel="noopener">Prefeitura inicia campanha para incentivar população a fazer descarte correto do lixo</a>. 24 abr. 2023.</li>
+        <li>Prefeitura de Indaiatuba. <a href="https://www.indaiatuba.sp.gov.br/urbanismo/coleta-seletiva/" target="_blank" rel="noopener">Coleta Seletiva</a>. Contato da Secretaria de Serviços Urbanos e Meio Ambiente.</li>
+        <li>Google. <a href="https://www.android.com/intl/pt_br/articles/como-resetar-android/" target="_blank" rel="noopener">Como resetar o Android</a>. Apple. <a href="https://support.apple.com/pt-br/HT201351" target="_blank" rel="noopener">O que fazer antes de vender, dar de presente ou trocar o iPhone ou iPad</a>.</li>
+        <li>Mapa: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> e biblioteca <a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p><strong>ReCircuito</strong> é uma organização fictícia, criada para a atividade de compensação de faltas do curso de Programação em Inteligência Artificial Generativa do SENAI "Comendador Santoro Mirone", Indaiatuba/SP.</p>
+    <p>Site feito com HTML, CSS e JavaScript, com apoio de IA generativa. Gráficos e ilustrações próprios, feitos em SVG. Conteúdo conferido nas fontes listadas.</p>
+  </footer>
+
+  <div class="dica-grafico" id="dica-grafico" role="tooltip" hidden></div>
+
+  <a class="voltar-topo" href="#inicio" aria-label="Voltar ao topo" hidden>
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 5l-7 7h4.5v7h5v-7H19z" fill="currentColor"/></svg>
+  </a>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+  <script src="js/graficos.js" defer></script>
+  <script src="js/script.js" defer></script>
+</body>
+</html>
